@@ -1,0 +1,21 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            17
+      - run: unzip -o '*.zip'
+      - run: chmod +x gradlew && ./gradlew build --no-daemon --stacktrace
+        working-directory: BowTraining
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bowtraining-jar
+          path: BowTraining/build/libs/*.jar
+          if-no-files-found: error
